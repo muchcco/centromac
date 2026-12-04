@@ -529,6 +529,22 @@ $centros_mac = Illuminate\Support\Facades\DB::table('active')->where('NOMBRE_MOD
                 <span>Sincronizaciones API</span>
             </a>
         </li>
+
+        <li class="menu-label my-2" style="font-weight: bolder;color: white;">API SISTEMA</li>
+        <li class="@if (Request::is('api-sistema/keys*')) mm-active @endif">
+            <a href="{{ route('api-sistema.keys.index') }}"
+                class="@if (Request::is('api-sistema/keys*')) active @endif">
+                <i data-feather="key" class="align-self-center menu-icon"></i>
+                <span>Claves de acceso</span>
+            </a>
+        </li>
+        <li class="@if (Request::is('api-sistema/logs*')) mm-active @endif">
+            <a href="{{ route('api-sistema.logs.index') }}"
+                class="@if (Request::is('api-sistema/logs*')) active @endif">
+                <i data-feather="activity" class="align-self-center menu-icon"></i>
+                <span>Historial de consultas</span>
+            </a>
+        </li>
         @endrole
 
 

@@ -63,6 +63,7 @@ class Kernel extends HttpKernel
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'devtools'       => \App\Http\Middleware\DevToolsAccess::class,
         'api.token'      => \App\Http\Middleware\VerifyAsistenciaApiToken::class,
+        'api.sistema'    => \App\Http\Middleware\VerifyApiSistemaKey::class,
         'role'           => \Spatie\Permission\Middleware\RoleMiddleware::class,
         'permission'     => \Spatie\Permission\Middleware\PermissionMiddleware::class,
         'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,

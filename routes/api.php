@@ -33,3 +33,13 @@ Route::prefix('asistencia')->name('api.asistencia.')->group(function () {
         Route::get('/ultimo-item',  [AsistenciaSyncController::class, 'ultimoItem'])->name('ultimo-item');
     });
 });
+
+// ── API SISTEMA: consumo desde otros sistemas con clave (X-API-KEY) ──────────
+use App\Http\Controllers\Api\Sistema\PersonalApiController;
+
+Route::prefix('sistema/v1')->name('api.sistema.')->group(function () {
+    Route::middleware('api.sistema:personal')->group(function () {
+        Route::get('/personal',           [PersonalApiController::class, 'index'])->name('personal.index');
+        Route::get('/personal/{numDoc}',  [PersonalApiController::class, 'show'])->name('personal.show');
+    });
+});

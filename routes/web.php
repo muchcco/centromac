@@ -41,6 +41,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Modulo\HorarioDiferenciadoController;
 use App\Http\Controllers\Modulo\PuntualidadController;
 use App\Http\Controllers\Modulo\FeriadoController;
+use App\Http\Controllers\Modulo\ApiSistemaController;
 use App\Http\Controllers\Modulo\ModuloController;
 use App\Http\Controllers\Modulo\OcupabilidadController;
 use App\Http\Controllers\Modulo\ItineranteController;
@@ -161,6 +162,17 @@ Route::middleware(['auth', 'role:Administrador'])->prefix('asistencia-api')->nam
     Route::delete('/tokens/{id}',                [AsistenciaApiTokenController::class, 'destroy'])->name('tokens.destroy');
     // Logs de sincronización
     Route::get('/logs',                          [AsistenciaSyncLogController::class, 'index'])->name('logs.index');
+});
+
+// ── API SISTEMA — Claves para que otros sistemas consuman datos (solo Administrador) ──
+Route::middleware(['auth', 'role:Administrador'])->prefix('api-sistema')->name('api-sistema.')->group(function () {
+    Route::get('/keys',               [ApiSistemaController::class, 'index'])->name('keys.index');
+    Route::post('/keys',              [ApiSistemaController::class, 'store'])->name('keys.store');
+    Route::get('/keys/{id}/edit',     [ApiSistemaController::class, 'edit'])->name('keys.edit');
+    Route::put('/keys/{id}',          [ApiSistemaController::class, 'update'])->name('keys.update');
+    Route::post('/keys/{id}/toggle',  [ApiSistemaController::class, 'toggle'])->name('keys.toggle');
+    Route::delete('/keys/{id}',       [ApiSistemaController::class, 'destroy'])->name('keys.destroy');
+    Route::get('/logs',               [ApiSistemaController::class, 'logs'])->name('logs.index');
 });
 
 /***********************************************************************************************************************************************/
